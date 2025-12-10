@@ -38,8 +38,19 @@ This project implements a system to control a game character using a robot arm t
    Create a new class in `control/` (e.g., `real_arm.py`) that inherits from `BaseArm`. Implement the `move_mouse` and `click` methods using your robot arm's SDK or serial commands. Update `main.py` to use this new class instead of `DummyArm`.
 
 3. **Run the Bot**:
+   Run the project as a module from the parent directory:
    ```bash
-   python main.py
+   python3 -m game_robot_controller.main
+   ```
+
+   To run in mock mode (simulated character movement):
+   ```bash
+   python3 -m game_robot_controller.main --mock
+   ```
+
+   To enable debug recording (saves `debug_output.avi`):
+   ```bash
+   python3 -m game_robot_controller.main --debug
    ```
 
 ## Customization

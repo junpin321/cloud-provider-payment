@@ -11,10 +11,11 @@ class CharacterDetector:
         self.lower_color2 = np.array([170, 120, 70])
         self.upper_color2 = np.array([180, 255, 255])
 
-    def detect(self, frame):
+    def detect(self, frame, debug_draw=False):
         """
         Detects the character in the frame.
         :param frame: The BGR image from screen capture.
+        :param debug_draw: If True, draws the detection on the frame (in-place).
         :return: (x, y) center coordinates of the character, or None if not found.
         """
         hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
@@ -35,6 +36,13 @@ class CharacterDetector:
                 if M["m00"] != 0:
                     cx = int(M["m10"] / M["m00"])
                     cy = int(M["m01"] / M["m00"])
+
+                    if debug_draw:
+                        cv2.drawContours(frame, [largest_contour], -1, (0, 255, 0), 2)
+                        cv2.circle(frame, (cx, cy), 7, (255, 255, 255), -1)
+                        cv2.putText(frame, "Character", (cx - 20, cy - 20),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2)
+
                     return (cx, cy)
 
         return None
