@@ -6,7 +6,7 @@ This project implements a system to control a game character using a robot arm t
 
 - `vision/`: Contains modules for screen capturing and image processing.
   - `screen_capture.py`: Captures the game screen.
-  - `detector.py`: Detects the character's position (currently configured for red objects).
+  - `detector.py`: Contains `CharacterDetector` (Color-based) and `TemplateDetector` (Image-based).
 - `control/`: Contains modules for robot arm control.
   - `base_arm.py`: Abstract base class for robot arms.
   - `dummy_arm.py`: A mock implementation for testing without hardware.
@@ -31,27 +31,29 @@ This project implements a system to control a game character using a robot arm t
 
 ## Usage
 
-1. **Configure Detection**:
-   Edit `vision/detector.py` to match your character's appearance. The current implementation uses HSV color thresholding for red objects. You might want to switch to Template Matching or a neural network (like YOLO) for more complex characters.
+### 1. Run with Color Detection (Default)
+By default, the bot detects red objects.
+```bash
+python3 -m game_robot_controller.main
+```
 
-2. **Configure Robot Arm**:
-   Create a new class in `control/` (e.g., `real_arm.py`) that inherits from `BaseArm`. Implement the `move_mouse` and `click` methods using your robot arm's SDK or serial commands. Update `main.py` to use this new class instead of `DummyArm`.
+### 2. Run with Template Matching (Recommended for Specific Characters)
+If you have an image of your character (e.g., `character_template.png`), use:
+```bash
+python3 -m game_robot_controller.main --template character_template.png
+```
 
-3. **Run the Bot**:
-   Run the project as a module from the parent directory:
-   ```bash
-   python3 -m game_robot_controller.main
-   ```
+### 3. Mock Mode (Simulation)
+To test without a game or robot arm:
+```bash
+python3 -m game_robot_controller.main --mock
+```
 
-   To run in mock mode (simulated character movement):
-   ```bash
-   python3 -m game_robot_controller.main --mock
-   ```
-
-   To enable debug recording (saves `debug_output.avi`):
-   ```bash
-   python3 -m game_robot_controller.main --debug
-   ```
+### 4. Debugging
+To see what the bot sees (saves `debug_output.avi`):
+```bash
+python3 -m game_robot_controller.main --debug
+```
 
 ## Customization
 

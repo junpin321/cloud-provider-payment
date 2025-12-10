@@ -5,10 +5,10 @@ from ..vision.detector import CharacterDetector
 from ..control.base_arm import BaseArm
 
 class GameBot:
-    def __init__(self, arm: BaseArm, target_position=(500, 500), output_file=None):
+    def __init__(self, arm: BaseArm, detector=None, target_position=(500, 500), output_file=None):
         self.arm = arm
         self.capture = ScreenCapture()
-        self.detector = CharacterDetector()
+        self.detector = detector if detector else CharacterDetector()
         self.target_position = target_position
         self.running = False
         self.output_file = output_file
@@ -16,7 +16,7 @@ class GameBot:
 
     def run(self):
         self.running = True
-        print("Starting Game Bot...")
+        print(f"Starting Game Bot using {self.detector.__class__.__name__}...")
 
         while self.running:
             # 1. Capture screen
